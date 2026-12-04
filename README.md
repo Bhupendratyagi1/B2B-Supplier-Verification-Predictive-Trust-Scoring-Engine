@@ -12,7 +12,7 @@ From this directory:
 python server.py
 ```
 
-Then open [http://127.0.0.1:8000](http://127.0.0.1:8000). Stop the server with `Ctrl+C`.
+Then open https://vendorly.onrender.com. Stop the server with `Ctrl+C`.
 
 The application binds to localhost by default. To use another port:
 
