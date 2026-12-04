@@ -65,3 +65,5 @@ All endpoints are served by the same local Python process. Account registration,
 | GET | `/api/relationships` | Shared-identity signals from current supplier profiles |
 
 This project is a functional local prototype, not a decentralized network: it has no blockchain, distributed consensus, external identity source, or production-ready ML service.
+
+
