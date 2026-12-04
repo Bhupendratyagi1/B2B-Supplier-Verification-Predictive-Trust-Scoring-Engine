@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <title>Vendorly — Supplier trust registry</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <main class="auth-screen" id="auth-screen">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <a class="brand auth-brand" href="#" aria-label="Vendorly">
+        <span class="brand-mark"><img src="/assets/vendorly-mark.png" alt=""></span><span class="brand-copy"><strong>vendorly</strong><small>SUPPLIER INTELLIGENCE</small></span>
+      </a>
+      <div class="auth-heading"><span class="eyebrow">YOUR PROCUREMENT WORKSPACE</span><h1 id="auth-title">Welcome to Vendorly</h1><p>Create an account or sign in to continue.</p></div>
+      <div class="auth-switch" role="group" aria-label="Account action">
+        <button type="button" class="auth-switch-button active" data-auth-mode="register" aria-pressed="true">Create account</button>
+        <button type="button" class="auth-switch-button" data-auth-mode="login" aria-pressed="false">Log in</button>
+      </div>
+      <p class="form-error hidden" id="auth-error" role="alert"></p>
+      <form class="auth-form" id="register-form">
+        <div class="form-field"><label for="register-name">Full name</label><input id="register-name" name="name" autocomplete="name" required maxlength="100"></div>
+        <div class="form-field"><label for="register-email">Email address</label><input id="register-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+        <div class="form-field"><label for="register-role">I am a</label><select id="register-role" name="role" required><option value="" selected disabled>Choose your account type</option><option value="buyer">Buyer</option><option value="supplier">Supplier</option></select></div>
+        <div class="form-field"><label for="register-password">Password</label><input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="8" maxlength="128"><span class="help-text">Use at least 8 characters.</span></div>
+        <button type="submit" class="button button-primary auth-submit">Create account</button>
+      </form>
+      <form class="auth-form hidden" id="login-form">
+        <div class="form-field"><label for="login-email">Email address</label><input id="login-email" name="email" type="email" autocomplete="email" required maxlength="254"></div>
+        <div class="form-field"><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required maxlength="128"></div>
+        <button type="submit" class="button button-primary auth-submit">Log in</button>
+      </form>
+      <p class="auth-note">Your account is stored locally in this demo workspace.</p>
+    </section>
+  </main>
+  <div class="app-shell hidden" id="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-route="overview" aria-label="Vendorly overview">
+        <span class="brand-mark"><img src="/assets/vendorly-mark.png" alt=""></span><span class="brand-copy"><strong>vendorly</strong><small>SUPPLIER INTELLIGENCE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-route="overview"><span class="nav-icon">◫</span>Overview</button>
+        <button class="nav-link" data-route="suppliers"><span class="nav-icon">◉</span>Suppliers <span class="nav-count" id="supplier-nav-count">0</span></button>
+        <button class="nav-link" data-route="transactions"><span class="nav-icon">⇄</span>Transactions</button>
+        <button class="nav-link" data-route="documents"><span class="nav-icon">▤</span>Documents</button>
+        <button class="nav-link" data-route="network"><span class="nav-icon">⌘</span>Risk network <span class="nav-dot"></span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-note">
+        <div class="note-icon">✳</div>
+        <strong>Know who you buy from.</strong>
+        <p>One clear view of supplier quality, credentials, and connections.</p>
+        <span>YOUR PROCUREMENT, WITH CONTEXT</span>
+      </div>
+      <div class="profile">
+        <div class="avatar" id="profile-avatar">V</div>
+        <div><strong id="profile-name">Account</strong><small id="profile-role">Buyer</small></div>
+        <button class="icon-button profile-menu" data-action="logout" title="Log out" aria-label="Log out">↪</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumbs">Workspace <span>/</span> <strong id="breadcrumb-current">Overview</strong></div>
+        <div class="topbar-actions">
+          <span class="data-status"><i></i>Local workspace</span>
+          <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode">☾</button>
+          <button class="icon-button notification-button" data-action="notifications" type="button" aria-label="Notifications" title="Recent activity">♧<b></b></button>
+          <button class="avatar top-avatar" id="top-avatar" data-action="profile" type="button" aria-label="Open your profile" title="Your profile">V</button>
+        </div>
+      </header>
+
+      <section class="view active" id="view-overview">
+        <div class="page-heading">
+          <div><div class="eyebrow">FRIDAY, OCTOBER 30, 2026 <span class="live-pill"><i></i> LIVE REGISTRY</span></div><h1>Good morning, <span id="greeting-name">there</span> <span>✳</span></h1><p>Here’s what’s happening across your supplier network.</p></div>
+          <div class="heading-actions"><button class="button button-secondary" data-action="export">↓ <span>Export report</span></button><button class="button button-primary" data-action="add-supplier">＋ <span>Add supplier</span></button></div>
+        </div>
+
+        <div class="metric-grid" id="metric-grid"></div>
+
+        <div class="dashboard-grid">
+          <article class="card supplier-card">
+            <div class="card-header">
+              <div><h2>Supplier watchlist</h2><p>Live trust signals across your network</p></div>
+              <button class="text-button" data-route="suppliers">View all suppliers <span>→</span></button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>SUPPLIER</th><th>TRUST SCORE</th><th>QUALITY</th><th>RISK SIGNAL</th><th></th></tr></thead>
+                <tbody id="supplier-table-body"></tbody>
+              </table>
+            </div>
+            <div class="table-footer"><span id="supplier-table-caption">Showing suppliers</span><button class="text-button" data-route="suppliers">Browse registry →</button></div>
+          </article>
+          <article class="card activity-card">
+            <div class="card-header"><div><h2>Recent activity</h2><p>What's changed in your network</p></div><button class="icon-button small-icon" title="Activity options">···</button></div>
+            <div class="activity-list" id="activity-list"></div>
+            <button class="activity-link" data-route="transactions">View transaction history <span>→</span></button>
+          </article>
+        </div>
+
+        <div class="bottom-grid">
+          <article class="card chart-card">
+            <div class="card-header"><div><h2>Network health</h2><p>Supplier distribution by trust score</p></div><span class="period-label">ALL SUPPLIERS</span></div>
+            <div class="chart-content" id="health-chart"></div>
+          </article>
+          <article class="card transactions-card">
+            <div class="card-header"><div><h2>Latest transactions</h2><p>Recent verified order activity</p></div><button class="text-button" data-route="transactions">See all →</button></div>
+            <div class="mini-transaction-list" id="latest-transactions"></div>
+          </article>
+        </div>
+        <div class="demo-banner"><span>ⓘ</span><div><strong>Demo workspace</strong><span> Sample supplier records and scoring are synthetic. Scores are rule-based indicators, not verified claims or a credit decision.</span></div><button id="dismiss-banner" aria-label="Dismiss demo notice">×</button></div>
+      </section>
+
+      <section class="view" id="view-suppliers">
+        <div class="page-heading compact-heading">
+          <div><div class="eyebrow">YOUR NETWORK</div><h1>Supplier registry</h1><p>Manage supplier profiles, assess risk, and keep transaction evidence in one place.</p></div>
+          <div class="heading-actions"><button class="button button-primary" data-action="add-supplier">＋ <span>Add supplier</span></button></div>
+        </div>
+        <div class="card registry-card">
+          <div class="registry-toolbar"><div class="search-wrap"><span>⌕</span><input id="supplier-search" type="search" placeholder="Search supplier, category, location..." aria-label="Search suppliers"></div><select id="risk-filter" aria-label="Filter by risk"><option value="">All trust levels</option><option value="strong">Strong</option><option value="watch">Watch</option><option value="high">High risk</option></select><button class="button button-secondary" data-action="export">↓ Export</button></div>
+          <div class="table-wrap"><table class="registry-table"><thead><tr><th>SUPPLIER</th><th>CATEGORY</th><th>LOCATION</th><th>TRUST SCORE</th><th>QUALITY</th><th>ORDERS</th><th>LAST ASSESSED</th><th></th></tr></thead><tbody id="registry-table-body"></tbody></table></div>
+          <div class="empty-state hidden" id="supplier-empty">No suppliers match your search.</div>
+        </div>
+      </section>
+
+      <section class="view" id="view-transactions">
+        <div class="page-heading compact-heading"><div><div class="eyebrow">VERIFIED PERFORMANCE</div><h1>Transactions</h1><p>Record delivery and quality outcomes to strengthen supplier assessments.</p></div><div class="heading-actions"><button class="button button-primary" data-action="add-transaction">＋ <span>Record transaction</span></button></div></div>
+        <div class="metric-grid slim-metrics" id="transaction-metrics"></div>
+        <div class="card registry-card"><div class="card-header table-page-header"><div><h2>Transaction history</h2><p>Order outcomes contribute to quality and delivery indicators.</p></div></div><div class="table-wrap"><table class="registry-table"><thead><tr><th>PURCHASE ORDER</th><th>SUPPLIER</th><th>MATERIAL</th><th>ORDERED</th><th>DUE / DELIVERED</th><th>QUALITY OUTCOME</th><th>VALUE</th></tr></thead><tbody id="transactions-table-body"></tbody></table></div><div class="empty-state hidden" id="transactions-empty">No transaction records yet. Record an order to start building performance history.</div></div>
+      </section>
+
+      <section class="view" id="view-documents">
+        <div class="page-heading compact-heading"><div><div class="eyebrow">CREDENTIALS & EVIDENCE</div><h1>Documents</h1><p>Track supplier-provided certificates and flag missing or expired details.</p></div><div class="heading-actions"><button class="button button-primary" data-action="add-document">＋ <span>Record document</span></button></div></div>
+        <div class="metric-grid slim-metrics" id="document-metrics"></div>
+        <div class="card registry-card"><div class="card-header table-page-header"><div><h2>Credential register</h2><p>Recorded details are not independently validated against issuing authorities.</p></div></div><div class="table-wrap"><table class="registry-table"><thead><tr><th>DOCUMENT</th><th>SUPPLIER</th><th>ISSUER</th><th>REFERENCE</th><th>EXPIRY</th><th>STATUS</th><th>FILE</th></tr></thead><tbody id="documents-table-body"></tbody></table></div><div class="empty-state hidden" id="documents-empty">No documents recorded yet.</div></div>
+      </section>
+
+      <section class="view" id="view-network">
+        <div class="page-heading compact-heading"><div><div class="eyebrow">RELATIONSHIP INTELLIGENCE</div><h1>Risk network</h1><p>Review shared identity signals that may warrant additional due diligence.</p></div></div>
+        <div class="network-disclaimer"><span>ⓘ</span><div><strong>A shared signal is not proof of fraud.</strong><p>Matches are based only on profile fields entered in this local demo. Verify relationships independently before making a decision.</p></div></div>
+        <div class="card network-card"><div class="card-header"><div><h2>Potential supplier connections</h2><p>Shared directors, addresses, or account fingerprints</p></div><span class="period-label" id="network-count">0 CONNECTIONS</span></div><div id="network-content"></div></div>
+      </section>
+
+      <footer class="footer"><span>Vendorly Supplier Intelligence</span><span>Local demo · No external registry checks</span><button data-action="about">About scoring</button></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop">
+    <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header"><div><span class="eyebrow" id="modal-eyebrow">REGISTRY</span><h2 id="modal-title">Add supplier</h2></div><button class="icon-button modal-close" id="modal-close" aria-label="Close dialog">×</button></div>
+      <div class="modal-content" id="modal-content"></div>
+    </section>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+</body>
+</html>
